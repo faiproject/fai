@@ -27,7 +27,7 @@ mount_ramdisk() {
     set -e
     local tmp1=$(mktemp) || exit 12
     tar -C $1 -cf $tmp1 .
-    mount $2 $3 -onoatime,size=80% -t tmpfs tmpfs $1 || exit 13
+    mount $2 -onoatime,size=80% -t tmpfs tmpfs $1 || exit 13
     [ X$verbose = X1 ]  && echo "Ramdisk mounted onto $1"
     tar -C $1 -xf $tmp1
     rm -f $tmp1
@@ -62,7 +62,7 @@ umount_ramdisk() {
 }
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-size= # no default size
+mtab=
 umount=0
 useall=0
 
@@ -70,12 +70,11 @@ useall=0
 
 
 
-while getopts ans:u opt ; do
+while getopts anu opt ; do
     case "$opt" in
     # -a: mount all dirs listed in FAI_RAMDISKS instead of dirs given as arguments
         a) useall=1 ;;
         u) umount=1 ;;       # umount instead of mount
-        s) size="-o size=$OPTARG" ;; # give size of ramdisk
         n) mtab="-n" ;;      # do not wirte to /etc/mtab
         esac
 done
@@ -88,6 +87,6 @@ for d in $FAI_RAMDISKS; do
     if [ $umount -eq 1 ]; then
         umount_ramdisk $d
     else
-        [ -d "$d" ] && mount_ramdisk $d $size $mtab
+        [ -d "$d" ] && mount_ramdisk $d $mtab
     fi
 done
