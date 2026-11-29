@@ -44,7 +44,7 @@ in the script itself.
 Using fai-kvm(1) you can start virtual machines which are connected
 to one of the tap devices.
 EOF
-    exit 0
+    exit ${1:-0}
 }
 
 
@@ -130,6 +130,7 @@ while getopts Phri: opt ; do
         P) private=0 ;;
         h) usage ;;
 	i) netdev=$OPTARG ;;
+        *) usage 1 ;;
     esac
 done
 shift $((OPTIND - 1))
@@ -137,7 +138,7 @@ shift $((OPTIND - 1))
 if [ $(id -u) != "0" ]; then
     echo "ERROR: You must run this program as root."
     echo
-    usage
+    usage 1
 fi
 
 if [ $remove -eq 1 ]; then
@@ -147,7 +148,7 @@ fi
 if [ -z "$1" ]; then
     echo "ERROR: Please add a user name which will own the tap devices."
     echo ""
-    usage
+    usage 1
 fi
 user=$1
 
