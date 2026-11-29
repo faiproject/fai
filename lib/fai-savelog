@@ -34,7 +34,7 @@ save_log_local() {
     # save log files on local disk
     local logbase=${LOGBASE:-"$FAI_ROOT/var/log/fai"}
     local thislog=$logbase/$HOSTNAME/$FAI_ACTION-$fai_rundate
-    find $LOGDIR -xdev -size 0 -type f -exec rm {} \;
+    find $LOGDIR -xdev -size 0 -type f -delete
     # create the symbolic links forcefully; in case of dirinstalls or
     # softupdates they already exist as the fai script creates them together
     # with the directory $LOGDIR
@@ -65,7 +65,7 @@ save_log_remote_shell() {
     thislog=$thislogdir/$FAI_ACTION-$fai_rundate
 
     echo "Save log files via $remotesh to $LOGUSER@$LOGSERVER:$thislog"
-    find $LOGDIR -xdev -size 0 -type f -exec rm {} \;
+    find $LOGDIR -xdev -size 0 -type f -delete
     $remotesh -l $LOGUSER $LOGSERVER " \
        mkdir -p $thislog &&\
        cd $thislogdir &&\
