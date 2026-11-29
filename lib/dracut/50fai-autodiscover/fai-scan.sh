@@ -71,7 +71,7 @@ getvar() {
 }
 
 exec 1>&/dev/console
-iprange=$(ip addr show up | grep -P -o '(?<=inet )\S+' | grep -v 127.0.0.1 |head -1)
+iprange=$(ip addr show dev $nic | grep -P -o '(?<=inet )\S+' | head -1)
 echo "Scanning $iprange for FAI server (port $FAI_MONITOR_PORT)"
 
 while [ 1 ]; do
