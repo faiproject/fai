@@ -61,7 +61,7 @@ getvar() {
     : ${port:=$FAI_MONITOR_PORT}
     : ${srv:=$monserver}
 
-    ret=$(echo "VARIABLE $var" | nc $srv $port)
+    ret=$(echo "VARIABLE $var" | nc -w 8 $srv $port)
     if [[ $ret =~ ^OK\  ]]; then
 	val=${ret#OK }
 	eval $var=\$val
