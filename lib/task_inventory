@@ -10,9 +10,11 @@
 
 inventory() {
 
-    # activate all software RAID arrays
-    echo DEVICE partitions > /etc/mdadm/mdadm.conf
-    udevadm trigger
+    if inside_nfsroot; then
+        # activate all software RAID arrays
+        echo DEVICE partitions > /etc/mdadm/mdadm.conf
+        udevadm trigger
+    fi
 
     cd /sys/class/dmi/id
     grep -s . {board_,bios_,product_}* | sed -e 's/:/: /'| grep -E -iv 'board_version|System Product Name|System Version|System Serial Number|123456789|To Be Filled|: Not |N/A|:[[:blank:]]+$'
