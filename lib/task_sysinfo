@@ -3,9 +3,6 @@
 # display some information about the system and save it to the logserver
 
 if inside_nfsroot; then
-    # activate all software RAID arrays
-#    echo DEVICE partitions > /etc/mdadm/mdadm.conf
-
     # start software raid
     /usr/share/mdadm/mkconf > /etc/mdadm/mdadm.conf
     udevadm trigger
@@ -14,7 +11,6 @@ fi
 # first show some hardware info
 echo Showing system information.
 
-# too much details [ -x "$(command -v dmidecode >&/dev/null)" ] && dmidecode
 (
     cd /sys/class/dmi/id || exit
     grep -s . {board_,bios_,product_}* | sed -e 's/:/: /'| grep -E -iv '123456789|To Be Filled|: Not |N/A|:[[:blank:]]+$'
