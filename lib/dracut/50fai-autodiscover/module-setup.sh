@@ -6,7 +6,7 @@ check() {
 }
 
 depends() {
-    echo network
+    echo network bash
     return 0
 }
 
