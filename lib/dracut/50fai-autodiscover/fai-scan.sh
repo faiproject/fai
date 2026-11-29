@@ -50,7 +50,7 @@ scan_net() {
 getvar() {
 
     # get a variable from the fai-monitor
-    # use $monserver and $FAI_MONITOR_PORT is no arguments are used
+    # use $monserver and $FAI_MONITOR_PORT if no arguments are used
     local ret
     local srv
     local var
@@ -115,7 +115,7 @@ while [ 1 ]; do
 	    break
 	fi
     else
-	# we found excatly one FAI server
+	# we found exactly one FAI server
 	monserver=${faisrv[0]}
 	break
     fi
