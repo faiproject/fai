@@ -125,7 +125,7 @@ getvar FAI_FLAGS
 getvar NFSROOT
 getvar FAI_CONFIG_SRC
 
-if [ -z "FAI_CONFIG_SRC" ]; then
+if [ -z "$FAI_CONFIG_SRC" ]; then
     getvar FAI_CONFIGDIR
     FAI_CONFIG_SRC="nfs://$monserver/$FAI_CONFIGDIR"
 fi
