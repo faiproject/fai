@@ -41,14 +41,15 @@ inventory() {
     # print disk infos
     # $disklist needs to be set, normally done in fai-disk-info
     local d=1
-    local dev cap model
+    local dev cap model info
     for dev in $disklist; do
-	cap=$(smartctl -i /dev/$dev | grep Capacity: | grep -Po '\[.+?\]')
+	info=$(smartctl -i /dev/$dev)
+	cap=$(grep Capacity: <<< "$info" | grep -Po '\[.+?\]')
 	if [ -z "$cap" ]; then # virtio devices
 	    cap=$(blockdev --getsize64 /dev/$dev | numfmt --to=iec | sed -e 's/\(.\)$/ \1/')
 	    cap="[$cap]"
 	fi
-	model=$(smartctl -i /dev/$dev | grep -E 'Product:|Device Model:|Model Number:'|sed -e 's/^.*://' -e 's/^ *//')
+	model=$(grep -E 'Product:|Device Model:|Model Number:' <<< "$info" | sed -e 's/^.*://' -e 's/^ *//')
 	echo "disk$d: $dev $cap $model"
 	(( d++ ))
     done
