@@ -19,6 +19,8 @@ export FAI_MONITOR_PORT=$port
 nic=$1
 
 ivar=/run/initramfs/fai-variables
+[ -s $ivar ] && return  # FAI server already found via another interface
+
 declare -a faisrv
 declare -A version
 declare -a para
