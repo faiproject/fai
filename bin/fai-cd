@@ -115,12 +115,12 @@ create_autodiscover_iso() {
 	compress="--zstd"
     fi
     rm $NEW/boot/initrd.img*
+    customize_nfsroot $target
     mountpoint -q $NEW/proc || mount --bind /proc $NEW/proc
     mountpoint -q $NEW/sys  || mount --bind /sys  $NEW/sys
     TMPDIR=/tmp chroot $NEW dracut -o ' fs-lib livenet rootfs-block ' -a 'overlayfs bash fai-autodiscover' "$compress" /boot/initrd.img-$rel $rel 2>/dev/null
     umount $NEW/proc
     umount $NEW/sys
-    customize_nfsroot $target
 }
 # - - - - - - - - - - - - - - - - - - - - - - - - - -
 create_squashfs_image() {
