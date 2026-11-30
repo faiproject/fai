@@ -148,7 +148,7 @@ prepare_grub_cfg() {
     # insert date into grub menu
     perl -pi -e "s/_VERSIONSTRING_/   $isoversion     /" $NEW/tmp/grub.cfg
     if [ -n "$config_space" ] || [ $configset -eq 1 ]; then
-	perl -pi -e "s|FAI_CONFIG_SRC=(.*?)\S+|FAI_CONFIG_SRC=$config_space|" $NEW/tmp/grub.cfg
+	CS="$config_space" perl -pi -e 's|FAI_CONFIG_SRC=\S*|FAI_CONFIG_SRC=$ENV{CS}|' $NEW/tmp/grub.cfg
     fi
     provide_memtest_boot_option
 }
