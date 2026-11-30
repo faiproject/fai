@@ -107,7 +107,8 @@ Create additional partition for storing data.
    -c              Copy a list of directories to the data partition
    IMAGE           Can be an ISO file or the device of an USB stick
 
-The command adds a third partition to an ISO or an USB stick containing a bootable ISO.
+The command adds a data partition to an ISO or an USB stick containing a bootable ISO.
+It is partition 3 on a DOS partition table and partition 4 on GPT (used by fai-cd).
 This partition contains an ext4 or exFAT file system with label MY-DATA that can be
 mounted read-write. An ISO file will be extended by the given size, on an USB stick the
 partition will take the whole remaining size.
@@ -187,7 +188,7 @@ fi
 
 if [ -f "$filename" ]; then
 
-    # check if the image already has a 3th partition
+    # check if the image already has the data partition
     set +e
     fdisk -l $filename | egrep -q ^${filename}$p && die 5 "Partition $p already exists on $filename"
     size=${size:-300M}
