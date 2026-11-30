@@ -106,7 +106,7 @@ create_autodiscover_iso() {
 
     local compress
     local rel
-    rel=$(ls $NEW/lib/modules/|head -1)
+    rel=$kernelversion
     local target=$NEW/lib/modules/$rel/kernel
 
     if [ -n "$_OPTJ" ]; then
@@ -499,13 +499,13 @@ if [ $bootonly -eq 0 ]; then
     create_squashfs_image
 fi
 
+kernelversion=$(ls -tr $NEW/boot/vmlinu?-* | tail -1 | sed -e 's#.*/vmlinuz-##')
 if [ $autodiscover -eq 1 ]; then
     create_autodiscover_iso
 fi
 
 [ $squash_only -eq 1 ] && exit 0
 
-kernelversion=$(ls -tr $NEW/boot/vmlinu?-* | tail -1 | sed -e 's#.*/vmlinuz-##')
 faiversion=$(dpkg --root=$NEW -l fai-client 2>/dev/null |awk '/fai-client/ {print $3}')
 isoversion=$(printf "FAI %-6s build $(date '+%Y %b %d - %R')" "$faiversion")
 aname="Fully Automatic Installation by Thomas Lange, $isoversion"
