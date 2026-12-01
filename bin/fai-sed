@@ -41,14 +41,14 @@ if [ -n "$target" ]; then
 fi
 
 if [ ! -f $filename ]; then
-    printf "WARNING: $filename does not exists. Skipping\n"
+    printf "WARNING: %s does not exists. Skipping\n" "$filename"
     exit 0
 fi
 
 tmp=$(mktemp)
 trap "rm $tmp" EXIT
 
-printf "sed -e $cmd $filename: "
+printf "sed -e %s %s: " "$cmd" "$filename"
 # cp file so we can use sed -i, otherwise the new file created by sed has different chmod, owner
 cp -p $filename $tmp
 sed -i -e "$cmd" $tmp
@@ -79,6 +79,6 @@ if [ $res -eq 1 ]; then
 fi
 
 if [ $res -eq 2 ]; then
-    printf " diff error $res. No changes made to $filename\n"
+    printf " diff error %s. No changes made to %s\n" "$res" "$filename"
     exit 2
 fi
