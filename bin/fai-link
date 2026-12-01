@@ -24,24 +24,24 @@ mk-link() {
 	from="$target$from"
     fi
 
-    if [ ! -e $from ] && [ ! -h $from ]; then
-	ln -s $vopt $to $from
+    if [ ! -e "$from" ] && [ ! -h "$from" ]; then
+	ln -s $vopt "$to" "$from"
 	return
     fi
 
     # check if already same link
-    if [ -h $from ]; then
-	oldto=$(readlink $from)
-	if [ $oldto = $to ]; then
+    if [ -h "$from" ]; then
+	oldto=$(readlink "$from")
+	if [ "$oldto" = "$to" ]; then
 	    if [ X$verbose = X1 ]; then
-		printf "fai-link: Nothing to do for link $from -> $to\n"
+		printf "fai-link: Nothing to do for link %s -> %s\n" "$from" "$to"
 	    fi
 	    return
 	fi
     fi
 
     # if different create new link
-    ln -sfT $vopt $to $from
+    ln -sfT $vopt "$to" "$from"
 }
 
 # make link from to
@@ -49,4 +49,4 @@ if [ $# -ne 2 ]; then
     echo "Usage: fai-link SOURCE TARGET" >&2
     exit 1
 fi
-mk-link $1 $2
+mk-link "$1" "$2"
