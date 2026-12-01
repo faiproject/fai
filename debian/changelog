@@ -1,3 +1,101 @@
+fai (6.7) unstable; urgency=low
+
+  [ Thomas Lange ]
+  * fai-make-nfsroot, dirinstall: prefer mmdebstrap over debootstrap,
+    Closes: #931838
+    add support for .pretftp hooks
+  * add variable DISKORDER and subroutine order_disks() for a predictable
+    order of the disks in $disklist
+  * fai-diskimage: limit rm -r to one file system, Closes: #1148905
+  * call_hook: a non-executable hook does not skip the other hook of
+    the same class
+  * updatebase, task_dirinstall: remove unused bind mount of /run/udev
+  * subroutines: bind mount /dev/pts, which gives us a tty inside the chroot,
+    add mmdebstrap support, Closes: #931838
+  * grub.cfg: remove rd.neednet
+  * task_sysinfo: show the supported hwcaps of the CPU on x86-64
+  * fai-make-nfsroot.8: add example output, document .pretftp hooks
+  * NFSROOT: add mmdebstrap
+  * debian/control: fai-server depends on mmdebstrap | debootstrap
+  * subroutines: only umount, remount or zerofree file systems below
+    $target, not every mount whose path contains $target
+  * task_chboot: return on unknown FAI_LOGPROTO
+  * install_pkgs: use mkdir -p, no error if the directory exists
+  * fcopy: with -H, copy symlinks as they are, even if they point to a
+    file that only exists in the target, and do not substitute them,
+    thanks to Victor Beumker, Closes: #1108217
+  * fai-chboot: -n does not remove .disable files and does not copy with
+    -c, use the kernel with the highest version, not the last one in
+    alphabetical order, only the exact name default means the default
+    config, list MAC address configs correctly, exit with an error if a
+    config cannot be written or the source of -c does not exist, -U adds
+    a missing slash to the URL
+  * install_packages: removals (pkg-) were repeated in later lists,
+    packages known only by a versioned Provides (e.g. libssl3) were
+    removed as unknown, remove PRELOADRM files below $FAI_ROOT and not
+    with -n, PACKAGES unpack now works inside the chroot, detect write
+    errors of the temporary file for dselect-upgrade
+  * ainsl: add a missing newline at the end of the file again, broken
+    since 2014, -Q without PATTERN and -q with + never matched, so the
+    line was appended on every call
+  * fai-diskimage: abort if file systems cannot be unmounted, keep the raw
+    image if qemu-img convert fails, abort early if img2simg is missing,
+    fix the check for the loop kernel module
+  * fai-mirror: fix rewriting file: URIs in sources.list.d, including
+    .sources files, -V reads all variable files, not only the first
+  * fai: dirinstall never uses / as target, mount the partition MY-DATA
+    only inside the nfsroot, make the IP address lifetime permanent on
+    VLAN interfaces, set a host name if hostname= is empty
+  * fai-cd: do not require a local config space if -d is used, do not
+    let perl interpolate @ and $ in the -d URL, -A uses the same kernel
+    version as the rest of the image and removes kernel modules before
+    creating the initrd, -A and -B need root, abort on unsupported
+    architectures and unknown options, umount proc and sys of the nfsroot
+    on exit, show the real reason if copying the mirror or the config
+    space fails, fix TMPDIR for grub-mkstandalone on arm64, do not fail
+    if /media/mirror already exists
+  * ftar: read FAI_CLASSES only if $classes is empty, fix man page
+  * ifclass: error if more than one expression is given
+  * fai-class: skip dpkg and backup files, like fai-do-scripts
+  * setup-storage: split $disklist on any whitespace
+  * fai-do-scripts: -n shows the script name again
+  * get-boot-info: write the messages of dhcpcd to dhcpcd.log, use only
+    the first default route for GATEWAYS, more lines broke boot.log
+  * mkramdisk: remove option -s, which had no effect, do not abort if
+    the temporary directory of an earlier run exists, warn about a
+    missing directory, remove the temporary tar file if mount fails
+  * fetch-basefile: do not save HTTP error pages or partial downloads as
+    basefile, follow redirects, detect all mount errors, use an existing
+    basefile instead of failing
+  * create_resolv_conf: do not copy resolv.conf from the state directory
+    of dracut, dracut does not create it any more
+  * fai-autodiscover (dracut): depend on bash, fai-scan.sh: fix test for
+    empty FAI_CONFIG_SRC, add a timeout to nc, scan only the network of
+    the interface the hook was called for, do not scan again if a FAI
+    server was already found
+  * task_inventory: change mdadm.conf only inside the nfsroot, do not fail
+    if there's no default route, use nproc for counting CPU cores, call
+    smartctl only once per disk
+  * fai-savelog: exit with an error if FAI_LOGPROTO is unknown, stop the
+    remote commands if mkdir or cd fails
+  * fai-mk-network: exit with an error on usage errors, unknown options
+    and if the network device is not found
+  * fai-setup: abort if not run as root, use FAI_ETC_DIR if set
+  * mk-data-partition: use partition type 0700 for exFAT on GPT, document
+    that the data partition is partition 4 on GPT
+
+  [ Florent Carli ]
+  * setup-storage: wait for LV device node before using it
+
+  [ Petur Egilsson ]
+  * call_hook: check task_error after executed hooks, Closes: #1121552
+  * fai-do-scripts: abort at first script exceeding $STOP_ON_ERROR
+
+  [ g0t mi1k ]
+  * fai-diskimage: print umount error only if umount failed
+
+ -- Thomas Lange <lange@debian.org>  Tue, 24 Nov 2026 12:00:00 +0100
+
 fai (6.6) unstable; urgency=low
 
   * fai-setup: does not use pidof any more, Closes: #1136502
