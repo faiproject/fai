@@ -34,6 +34,8 @@ my ($hostname,$mac,$ip)= @ARGV;
 $hostname || pod2usage(-msg => "dhcp-edit",-verbose => 1);
 $ip && merror(4,"$ip is not a correct IP address") unless $ip =~ /^[.0-9]{7,15}$/i;
 
+# check if executed as root
+merror(3,"Terminated. $0 can only be run as root.") unless ($< == 0 || $opt_d);
 read_dhcpd_conf();
 
 if ($opt_r) {
@@ -63,8 +65,6 @@ if ($opt_r) {
   }
 }
 
-# check if executed as root
-merror(3,"Terminated. $0 can only be run as root.") unless ($< == 0 || $opt_d);
 add_entry($hostname,$ip) unless $opt_r;
 write_dhcpd();
 restart_dhcpd();
