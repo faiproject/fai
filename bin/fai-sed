@@ -42,7 +42,7 @@ if [ -n "$target" ]; then
     filename="$target$filename"
 fi
 
-if [ ! -f $filename ]; then
+if [ ! -f "$filename" ]; then
     printf "WARNING: %s does not exists. Skipping\n" "$filename"
     exit 0
 fi
@@ -52,7 +52,7 @@ trap "rm $tmp" EXIT
 
 printf "sed -e %s %s: " "$cmd" "$filename"
 # cp file so we can use sed -i, otherwise the new file created by sed has different chmod, owner
-cp -p $filename $tmp
+cp -p "$filename" $tmp
 sed -i -e "$cmd" $tmp
 res=$?
 if [ $res -ne 0 ]; then
@@ -60,7 +60,7 @@ if [ $res -ne 0 ]; then
     exit $res
 fi
 
-cmp -s $filename $tmp
+cmp -s "$filename" $tmp
 res=$?
 if [ $res -eq 0 ]; then
     printf " No changes.\n"
@@ -72,7 +72,7 @@ if [ $res -eq 1 ]; then
 	printf " Dry-run. Changes not applied.\n"
 	exit 0
     fi
-    cp $tmp $filename
+    cp $tmp "$filename"
     printf " File changed.\n"
     if [ $showchanged -eq 1 ]; then
 	exit 9
