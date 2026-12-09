@@ -13,7 +13,7 @@ fai (6.7) unstable; urgency=low
   * subroutines: bind mount /dev/pts, which gives us a tty inside the chroot,
     add mmdebstrap support, Closes: #931838
   * grub.cfg: remove rd.neednet
-  * task_sysinfo: show the supported hwcaps of the CPU on x86-64
+  * task_sysinfo: show the supported hwcaps of the CPU
   * fai-make-nfsroot.8: add example output, document .pretftp hooks
   * NFSROOT: add mmdebstrap
   * debian/control: fai-server depends on mmdebstrap | debootstrap
@@ -33,19 +33,18 @@ fai (6.7) unstable; urgency=low
   * install_packages: removals (pkg-) were repeated in later lists,
     packages known only by a versioned Provides (e.g. libssl3) were
     removed as unknown, remove PRELOADRM files below $FAI_ROOT and not
-    with -n, PACKAGES unpack now works inside the chroot, detect write
-    errors of the temporary file for dselect-upgrade
+    with -n, PACKAGES unpack now works inside the chroot
   * ainsl: add a missing newline at the end of the file again, broken
     since 2014, -Q without PATTERN and -q with + never matched, so the
     line was appended on every call
   * fai-diskimage: abort if file systems cannot be unmounted, keep the raw
     image if qemu-img convert fails, abort early if img2simg is missing,
     fix the check for the loop kernel module
-  * fai-mirror: fix rewriting file: URIs in sources.list.d, including
+  * fai-mirror: fix rewriting file: URIs in sources.list.d, also for
     .sources files, -V reads all variable files, not only the first
   * fai: dirinstall never uses / as target, mount the partition MY-DATA
-    only inside the nfsroot, make the IP address lifetime permanent on
-    VLAN interfaces, set a host name if hostname= is empty
+    only inside the nfsroot, make the IP address lifetime permanent also
+    on VLAN interfaces, set a host name if hostname= is empty
   * fai-cd: do not require a local config space if -d is used, do not
     let perl interpolate @ and $ in the -d URL, -A uses the same kernel
     version as the rest of the image and removes kernel modules before
@@ -63,7 +62,7 @@ fai (6.7) unstable; urgency=low
     the first default route for GATEWAYS, more lines broke boot.log
   * mkramdisk: remove option -s, which had no effect, do not abort if
     the temporary directory of an earlier run exists, warn about a
-    missing directory, remove the temporary tar file if mount fails
+    missing directory
   * fetch-basefile: do not save HTTP error pages or partial downloads as
     basefile, follow redirects, detect all mount errors, use an existing
     basefile instead of failing
@@ -83,6 +82,13 @@ fai (6.7) unstable; urgency=low
   * fai-setup: abort if not run as root, use FAI_ETC_DIR if set
   * mk-data-partition: use partition type 0700 for exFAT on GPT, document
     that the data partition is partition 4 on GPT
+  * dhcp-edit: check for root before reading dhcpd.conf
+  * fai-link: replace links to directories, do not create the link inside
+    an existing directory, exit with an error if not called with two
+    arguments, paths with spaces or % work now
+  * fai-sed: do not replace symlinks and hard links, exit with an error
+    on unknown options, sed commands and filenames with % or spaces work
+    now
 
   [ Florent Carli ]
   * setup-storage: wait for LV device node before using it
