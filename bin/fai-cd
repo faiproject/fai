@@ -239,22 +239,29 @@ provide_memtest_boot_option() {
     if [ -f $NEW/boot/memtest86+x64.efi ] || [ -f $NEW/boot/memtest86+x64.bin ]; then
         cp -p $NEW/boot/memtest86+x64* $tmp/boot
         echo "Adding memtest86+ to grub menu"
+        local efifile=memtest86+x64.efi
+        local  pcfile=memtest86+x64.bin
+    elif [ -f $NEW/boot/mt86+x64 ]; then
+        cp -p $NEW/boot/mt86+x64 $tmp/boot
+        echo "Adding memtest86+ to grub menu"
+        local efifile=mt86+x64
+        local  pcfile=mt86+x64
     else
         return 0
     fi
 
-    cat >> $NEW/tmp/grub.cfg <<'EOF'
+    cat >> $NEW/tmp/grub.cfg <<EOF
 
-    if [ "$grub_platform" == efi -a "$grub_cpu" == x86_64 ]; then
+    if [ "\$grub_platform" == efi -a "\$grub_cpu" == x86_64 ]; then
        menuentry "Memory test (memtest86+)" --unrestricted {
          search --set=root --file /FAI-CD
-         linux /boot/memtest86+x64.efi
+         linux /boot/$efifile
        }
     fi
-    if [ "$grub_platform" == pc ]; then
+    if [ "\$grub_platform" == pc ]; then
        menuentry "Memory test (memtest86+)" --unrestricted {
          search --set=root --file /FAI-CD
-         linux /boot/memtest86+x64.bin
+         linux /boot/$pcfile
        }
     fi
 EOF
