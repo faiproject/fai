@@ -1429,3 +1429,29 @@ set_bootstick() {
         FAI_BOOTSTICK=${FAI_BOOTSTICK%%[[:digit:]]*}
     fi
 }
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+net-hardware() {
+
+    lshw -quiet -class network -json |
+        jq -r '
+    .[] |
+    .capacity as $c |
+    [
+        .logicalname,
+        (.product // "unknown"),
+        (
+            if $c == null then "unknown"
+            elif $c >= 1000000000000 then (($c / 1000000000000) | tostring) + " Tbit/s"
+            elif $c >= 1000000000 then (($c / 1000000000) | tostring) + " Gbit/s"
+            elif $c >= 1000000 then (($c / 1000000) | tostring) + " Mbit/s"
+            elif $c >= 1000 then (($c / 1000) | tostring) + " kbit/s"
+            else (($c | tostring) + " bit/s")
+            end
+        ),
+        (.configuration.driver // "unknown"),
+        (.businfo // "unknown")
+    ] |
+    @tsv
+'
+}
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
